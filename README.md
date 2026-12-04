@@ -1,12 +1,10 @@
 # İstanbul Hava Kalitesi
 
-İstanbul'da hava kalitesi semtten semte, mevsimden mevsime ne kadar değişiyor merak ettim. İBB'nin açık verisinden 10 ölçüm istasyonunun 2020'den bu yana saatlik ölçümlerini toplayıp temizledim, hava durumu verisiyle birleştirdim ve birkaç soruya cevap aramaya çalıştım.
+Bu projede İstanbul'daki hava kirliliğinin semtten semte ve zaman içinde nasıl değiştiğini inceledim. İBB'nin açık verisinden 10 ölçüm istasyonunun 2020'den bu yana saatlik ölçümlerini topladım, temizledim ve hava durumu verisiyle birleştirdim. Ardından aşağıdaki sorulara istatistiksel yöntemlerle cevap aradım ve sonuçları interaktif bir Streamlit dashboard'unda topladım.
 
-Bu projeye, başka veri analistlerinin portföylerinde gördüğüm hava kalitesi ve halk sağlığı analizlerinden esinlenerek başladım, ama tamamen İstanbul verisiyle ve kendi sorularımla ilerledim.
+Proje fikri, veri analizi portföylerinde gördüğüm hava kalitesi ve halk sağlığı çalışmalarından esinlendi. Veri, sorular ve analizlerin tamamı İstanbul'a özgü.
 
-<!-- DEMO_LINK -->
-
-## Hangi sorulara baktım?
+## Araştırma soruları
 
 1. **Hangi semtlerde hava daha kirli?** İstasyonları ortalama kirliliğe ve Dünya Sağlık Örgütü (DSÖ) sınırının aşıldığı gün sayısına göre karşılaştırdım.
 2. **Kirlilik zamanla nasıl değişiyor?** Gün içi (trafik saatleri), hafta içi ve hafta sonu, aylar ve yıllar.
@@ -14,7 +12,7 @@ Bu projeye, başka veri analistlerinin portföylerinde gördüğüm hava kalites
 4. **Pandemi kapanmalarında hava gerçekten temizlendi mi?** Ve bunun ne kadarı trafiğin azalmasından, ne kadarı o günlerin havasından kaynaklanıyordu?
 5. **Yarının kirliliği tahmin edilebilir mi?** Ve basit tahminlerden ne kadar iyi?
 
-## Neler buldum?
+## Bulgular
 
 Sonuçlar 1 Ocak 2020 – 4 Aralık 2026 arasındaki verilere dayanıyor.
 
@@ -73,9 +71,9 @@ Bir eksik var: Open-Meteo'da 2024'ün ilk altı ayı için sınır tabaka yükse
 
 ![İstasyonlar](docs/harita.jpg)
 
-## Nasıl yaptım?
+## Yöntem
 
-**Temizleme.** Sensör verileri sanıldığından dağınık geliyor:
+**Temizleme.** Sensör verileri oldukça eksik ve gürültülü olabiliyor. Bu yüzden şu kuralları uyguladım:
 - Negatif ya da fiziksel olarak imkânsız değerleri çıkardım.
 - 6 saat boyunca hiç değişmeyen ölçümleri de çıkardım. Bu genelde sensörün takılı kaldığı anlamına geliyor.
 - Günlük ortalamayı sadece 24 saatin en az 18'i geçerliyse hesapladım. Bu, AB hava kalitesi raporlarında kullanılan %75 kuralı.
@@ -96,7 +94,7 @@ Yöntemin güvenilir olup olmadığını görmek için bir **plasebo kontrolü**
 
 Yarının hava durumu olarak gerçekleşen değerleri kullandım, yani kusursuz bir hava tahmini varsaydım. Bu yüzden gerçek hayattaki hata biraz daha yüksek olur.
 
-## Çalıştırmak istersen
+## Kurulum ve çalıştırma
 
 ```bash
 python -m venv .venv
@@ -105,7 +103,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Repoda temizlenmiş ve günlüğe çevrilmiş veriler (`data/*.parquet`) hazır olarak duruyor, dashboard doğrudan açılıyor. Veriyi sıfırdan indirmek istersen:
+Temizlenmiş ve günlüğe çevrilmiş veriler (`data/*.parquet`) repoda yer aldığı için dashboard ek bir adım gerekmeden açılıyor. Veriyi sıfırdan indirip yeniden oluşturmak için:
 
 ```bash
 python -m hava collect --start 2020-01-01   # ham saatlik veri -> data/raw.db (10 istasyon, ~10 dakika)
@@ -113,7 +111,7 @@ python -m hava build                        # temizleme ve günlük özetler -> 
 pytest                                      # testler
 ```
 
-İndirme sırasında istekler arasında bekleniyor, böylece İBB'nin sunucusu yorulmuyor.
+İndirme sırasında istekler arasında beklenerek İBB'nin sunucusuna gereksiz yük bindirilmiyor.
 
 ## Proje yapısı
 
@@ -132,17 +130,17 @@ tests/            # testler (yapay veriyle, cevabı bilinen durumlar)
 
 Testlerin bir kısmı, cevabını önceden bildiğim yapay veriler kullanıyor. Örneğin veriye %30'luk bir "kapanma düşüşü" koyup analizin bunu bulup bulmadığına bakıyor. Etki olmayan verilerde de yanlışlıkla etki bulmadığını kontrol ediyor.
 
-## Bu projeden öğrendiklerim
+## Öğrendiklerim
 
 - Gerçek sensör verisinin ne kadar eksik ve gürültülü olabileceğini. İstasyon seçmek bile ayrı bir analiz gerektirdi.
 - İki şeyin birlikte değişmesinin, birinin diğerine sebep olduğu anlamına gelmediğini. Kapanma analizinde hava durumunun etkisini ayırmak bu yüzden gerekliydi.
 - Zaman serisi verisinde güven aralığı ve model değerlendirmesi yaparken, günlerin birbirinden bağımsız olmadığını hesaba katmayı.
 - Bir modelin iyi olup olmadığını anlamak için önce basit bir referansla kıyaslamayı.
 
-## İleride eklemek istediklerim
+## Sonraki adımlar
 
 - Hava durumu için gerçek tahmin verisi kullanarak daha gerçekçi bir tahmin değerlendirmesi.
 - Rüzgâr yönüne göre analiz (kirlilik hangi yönden geliyor?).
 - Verinin her gün otomatik güncellenmesi.
 
-**Kullandıklarım:** Python, Pandas, NumPy, SciPy, statsmodels, scikit-learn, Plotly, Streamlit, SQLite, pytest
+**Teknolojiler:** Python, Pandas, NumPy, SciPy, statsmodels, scikit-learn, Plotly, Streamlit, SQLite, pytest
