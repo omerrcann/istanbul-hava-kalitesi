@@ -130,13 +130,6 @@ tests/            # testler (yapay veriyle, cevabı bilinen durumlar)
 
 Testlerin bir kısmı, cevabını önceden bildiğim yapay veriler kullanıyor. Örneğin veriye %30'luk bir "kapanma düşüşü" koyup analizin bunu bulup bulmadığına bakıyor. Etki olmayan verilerde de yanlışlıkla etki bulmadığını kontrol ediyor.
 
-## Öğrendiklerim
-
-- Gerçek sensör verisinin ne kadar eksik ve gürültülü olabileceğini. İstasyon seçmek bile ayrı bir analiz gerektirdi.
-- İki şeyin birlikte değişmesinin, birinin diğerine sebep olduğu anlamına gelmediğini. Kapanma analizinde hava durumunun etkisini ayırmak bu yüzden gerekliydi.
-- Zaman serisi verisinde güven aralığı ve model değerlendirmesi yaparken, günlerin birbirinden bağımsız olmadığını hesaba katmayı.
-- Bir modelin iyi olup olmadığını anlamak için önce basit bir referansla kıyaslamayı.
-
 ## Sonraki adımlar
 
 - Hava durumu için gerçek tahmin verisi kullanarak daha gerçekçi bir tahmin değerlendirmesi.
