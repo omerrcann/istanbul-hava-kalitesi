@@ -2,7 +2,7 @@
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://istanbul-hava-kalitesi-rpw58qjucrs9dcepafrtdw.streamlit.app/)
 
-**[Canlı demo](https://istanbul-hava-kalitesi-rpw58qjucrs9dcepafrtdw.streamlit.app/)** · Uygulama bir süre kullanılmadıysa uyku modunda olabilir, açılması yarım dakika kadar sürebilir.
+**[Canlı demo](https://istanbul-hava-kalitesi-rpw58qjucrs9dcepafrtdw.streamlit.app/)** 
 
 Bu projede İstanbul'daki hava kirliliğinin semtten semte ve zaman içinde nasıl değiştiğini inceledim. İBB'nin açık verisinden 10 ölçüm istasyonunun 2020'den bu yana saatlik ölçümlerini topladım, temizledim ve hava durumu verisiyle birleştirdim. Ardından aşağıdaki sorulara istatistiksel yöntemlerle cevap aradım ve sonuçları interaktif bir Streamlit dashboard'unda topladım.
 
